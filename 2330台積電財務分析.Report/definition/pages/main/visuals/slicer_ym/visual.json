@@ -1,0 +1,296 @@
+{
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+    "name":  "slicer_ym",
+    "position":  {
+                     "x":  16,
+                     "y":  374,
+                     "z":  21252,
+                     "width":  158,
+                     "height":  330,
+                     "tabOrder":  20110
+                 },
+    "visual":  {
+                   "visualType":  "slicer",
+                   "query":  {
+                                 "queryState":  {
+                                                    "Values":  {
+                                                                   "projections":  [
+                                                                                       {
+                                                                                           "field":  {
+                                                                                                         "Column":  {
+                                                                                                                        "Expression":  {
+                                                                                                                                           "SourceRef":  {
+                                                                                                                                                             "Entity":  "日曆"
+                                                                                                                                                         }
+                                                                                                                                       },
+                                                                                                                        "Property":  "年度"
+                                                                                                                    }
+                                                                                                     },
+                                                                                           "queryRef":  "日曆.年度",
+                                                                                           "active":  true
+                                                                                       },
+                                                                                       {
+                                                                                           "field":  {
+                                                                                                         "Column":  {
+                                                                                                                        "Expression":  {
+                                                                                                                                           "SourceRef":  {
+                                                                                                                                                             "Entity":  "日曆"
+                                                                                                                                                         }
+                                                                                                                                       },
+                                                                                                                        "Property":  "月"
+                                                                                                                    }
+                                                                                                     },
+                                                                                           "queryRef":  "日曆.月"
+                                                                                       }
+                                                                                   ]
+                                                               }
+                                                },
+                                 "sortDefinition":  {
+                                                        "sort":  [
+                                                                     {
+                                                                         "field":  {
+                                                                                       "Column":  {
+                                                                                                      "Expression":  {
+                                                                                                                         "SourceRef":  {
+                                                                                                                                           "Entity":  "日曆"
+                                                                                                                                       }
+                                                                                                                     },
+                                                                                                      "Property":  "年度"
+                                                                                                  }
+                                                                                   },
+                                                                         "direction":  "Descending"
+                                                                     }
+                                                                 ]
+                                                    }
+                             },
+                   "objects":  {
+                                   "data":  [
+                                                {
+                                                    "properties":  {
+                                                                       "mode":  {
+                                                                                    "expr":  {
+                                                                                                 "Literal":  {
+                                                                                                                 "Value":  "\u0027Basic\u0027"
+                                                                                                             }
+                                                                                             }
+                                                                                }
+                                                                   }
+                                                }
+                                            ],
+                                   "header":  [
+                                                  {
+                                                      "properties":  {
+                                                                         "show":  {
+                                                                                      "expr":  {
+                                                                                                   "Literal":  {
+                                                                                                                   "Value":  "false"
+                                                                                                               }
+                                                                                               }
+                                                                                  }
+                                                                     }
+                                                  }
+                                              ],
+                                   "selection":  [
+                                                     {
+                                                         "properties":  {
+                                                                            "singleSelect":  {
+                                                                                                 "expr":  {
+                                                                                                              "Literal":  {
+                                                                                                                              "Value":  "false"
+                                                                                                                          }
+                                                                                                          }
+                                                                                             },
+                                                                            "strictSingleSelect":  {
+                                                                                                       "expr":  {
+                                                                                                                    "Literal":  {
+                                                                                                                                    "Value":  "false"
+                                                                                                                                }
+                                                                                                                }
+                                                                                                   },
+                                                                            "selectAllCheckboxEnabled":  {
+                                                                                                             "expr":  {
+                                                                                                                          "Literal":  {
+                                                                                                                                          "Value":  "true"
+                                                                                                                                      }
+                                                                                                                      }
+                                                                                                         }
+                                                                        }
+                                                     }
+                                                 ],
+                                   "general":  [
+                                                   {
+                                                       "properties":  {
+                                                                          "filter":  {
+                                                                                         "filter":  {
+                                                                                                        "Version":  2,
+                                                                                                        "From":  [
+                                                                                                                     {
+                                                                                                                         "Name":  "c",
+                                                                                                                         "Entity":  "日曆",
+                                                                                                                         "Type":  0
+                                                                                                                     }
+                                                                                                                 ],
+                                                                                                        "Where":  [
+                                                                                                                      {
+                                                                                                                          "Condition":  {
+                                                                                                                                            "In":  {
+                                                                                                                                                       "Expressions":  [
+                                                                                                                                                                           {
+                                                                                                                                                                               "Column":  {
+                                                                                                                                                                                              "Expression":  {
+                                                                                                                                                                                                                 "SourceRef":  {
+                                                                                                                                                                                                                                   "Source":  "c"
+                                                                                                                                                                                                                               }
+                                                                                                                                                                                                             },
+                                                                                                                                                                                              "Property":  "年度"
+                                                                                                                                                                                          }
+                                                                                                                                                                           }
+                                                                                                                                                                       ],
+                                                                                                                                                       "Values":  [
+                                                                                                                                                                      [
+                                                                                                                                                                                        {
+                                                                                                                                                                                            "Literal":  {
+                                                                                                                                                                                                            "Value":  "2024L"
+                                                                                                                                                                                                        }
+                                                                                                                                                                                        }
+                                                                                                                                                                                    ],
+                                                                                                                                                                      [
+                                                                                                                                                                                        {
+                                                                                                                                                                                            "Literal":  {
+                                                                                                                                                                                                            "Value":  "2025L"
+                                                                                                                                                                                                        }
+                                                                                                                                                                                        }
+                                                                                                                                                                                    ],
+                                                                                                                                                                      [
+                                                                                                                                                                                        {
+                                                                                                                                                                                            "Literal":  {
+                                                                                                                                                                                                            "Value":  "2026L"
+                                                                                                                                                                                                        }
+                                                                                                                                                                                        }
+                                                                                                                                                                                    ],
+                                                                                                                                                                      [
+                                                                                                                                                                                        {
+                                                                                                                                                                                            "Literal":  {
+                                                                                                                                                                                                            "Value":  "2027L"
+                                                                                                                                                                                                        }
+                                                                                                                                                                                        }
+                                                                                                                                                                                    ]
+                                                                                                                                                                  ]
+                                                                                                                                                   }
+                                                                                                                                        }
+                                                                                                                      }
+                                                                                                                  ]
+                                                                                                    }
+                                                                                     }
+                                                                      }
+                                                   }
+                                               ]
+                               },
+                   "visualContainerObjects":  {
+                                                  "background":  [
+                                                                     {
+                                                                         "properties":  {
+                                                                                            "show":  {
+                                                                                                         "expr":  {
+                                                                                                                      "Literal":  {
+                                                                                                                                      "Value":  "true"
+                                                                                                                                  }
+                                                                                                                  }
+                                                                                                     },
+                                                                                            "color":  {
+                                                                                                          "solid":  {
+                                                                                                                        "color":  {
+                                                                                                                                      "expr":  {
+                                                                                                                                                   "Literal":  {
+                                                                                                                                                                   "Value":  "\u0027#2D475B\u0027"
+                                                                                                                                                               }
+                                                                                                                                               }
+                                                                                                                                  }
+                                                                                                                    }
+                                                                                                      },
+                                                                                            "transparency":  {
+                                                                                                                 "expr":  {
+                                                                                                                              "Literal":  {
+                                                                                                                                              "Value":  "0D"
+                                                                                                                                          }
+                                                                                                                          }
+                                                                                                             }
+                                                                                        }
+                                                                     }
+                                                                 ],
+                                                  "border":  [
+                                                                 {
+                                                                     "properties":  {
+                                                                                        "show":  {
+                                                                                                     "expr":  {
+                                                                                                                  "Literal":  {
+                                                                                                                                  "Value":  "false"
+                                                                                                                              }
+                                                                                                              }
+                                                                                                 }
+                                                                                    }
+                                                                 }
+                                                             ],
+                                                  "padding":  [
+                                                                  {
+                                                                      "properties":  {
+                                                                                         "left":  {
+                                                                                                      "expr":  {
+                                                                                                                   "Literal":  {
+                                                                                                                                   "Value":  "4D"
+                                                                                                                               }
+                                                                                                               }
+                                                                                                  },
+                                                                                         "right":  {
+                                                                                                       "expr":  {
+                                                                                                                    "Literal":  {
+                                                                                                                                    "Value":  "0D"
+                                                                                                                                }
+                                                                                                                }
+                                                                                                   },
+                                                                                         "top":  {
+                                                                                                     "expr":  {
+                                                                                                                  "Literal":  {
+                                                                                                                                  "Value":  "2D"
+                                                                                                                              }
+                                                                                                              }
+                                                                                                 },
+                                                                                         "bottom":  {
+                                                                                                        "expr":  {
+                                                                                                                     "Literal":  {
+                                                                                                                                     "Value":  "0D"
+                                                                                                                                 }
+                                                                                                                 }
+                                                                                                    }
+                                                                                     }
+                                                                  }
+                                                              ]
+                                              },
+                   "drillFilterOtherVisuals":  true,
+                   "expansionStates":  [
+                                           {
+                                               "roles":  [
+                                                             "Values"
+                                                         ],
+                                               "levels":  [
+                                                              {
+                                                                  "queryRefs":  [
+                                                                                    "日曆.年度"
+                                                                                ],
+                                                                  "isCollapsed":  true,
+                                                                  "isPinned":  true
+                                                              },
+                                                              {
+                                                                  "queryRefs":  [
+                                                                                    "日曆.月"
+                                                                                ],
+                                                                  "isCollapsed":  true
+                                                              }
+                                                          ],
+                                               "root":  {
+
+                                                        }
+                                           }
+                                       ]
+               }
+}

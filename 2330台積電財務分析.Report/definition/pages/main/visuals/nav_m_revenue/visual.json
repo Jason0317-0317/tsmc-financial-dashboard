@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "nav_m_revenue",
+  "position": {"x": 12, "y": 30, "z": 21940, "width": 166, "height": 26, "tabOrder": 20002},
+  "visual": {
+    "visualType": "actionButton",
+    "objects": {
+      "icon": [{"properties": {"show": {"expr": {"Literal": {"Value": "false"}}}}}, {"properties": {"shapeType": {"expr": {"Literal": {"Value": "'blank'"}}}}, "selector": {"id": "default"}}],
+      "outline": [{"properties": {"show": {"expr": {"Literal": {"Value": "false"}}}}}],
+      "fill": [{"properties": {"show": {"expr": {"Literal": {"Value": "true"}}}}}, {"properties": {"fillColor": {"solid": {"color": {"expr": {"Literal": {"Value": "'#2D475B'"}}}}}, "transparency": {"expr": {"Literal": {"Value": "0D"}}}}, "selector": {"id": "default"}}, {"properties": {"fillColor": {"solid": {"color": {"expr": {"Literal": {"Value": "'#4F7694'"}}}}}}, "selector": {"id": "hover"}}],
+      "text": [{"properties": {"show": {"expr": {"Literal": {"Value": "true"}}}}}, {"properties": {"text": {"expr": {"Literal": {"Value": "'營收'"}}}, "fontColor": {"solid": {"color": {"expr": {"Literal": {"Value": "'#FFFFFF'"}}}}}, "fontSize": {"expr": {"Literal": {"Value": "10D"}}}, "bold": {"expr": {"Literal": {"Value": "false"}}}, "horizontalAlignment": {"expr": {"Literal": {"Value": "'left'"}}}, "leftMargin": {"expr": {"Literal": {"Value": "10D"}}}}, "selector": {"id": "default"}}]
+    },
+    "visualContainerObjects": {"general": [{"properties": {"altText": {"expr": {"Literal": {"Value": "'切換到營收'"}}}}}], "visualLink": [{"properties": {"show": {"expr": {"Literal": {"Value": "true"}}}, "type": {"expr": {"Literal": {"Value": "'Bookmark'"}}}, "bookmark": {"expr": {"Literal": {"Value": "'84056af546ff4841bee2'"}}}}}]},
+    "drillFilterOtherVisuals": true
+  },
+  "howCreated": "InsertVisualButton"
+}

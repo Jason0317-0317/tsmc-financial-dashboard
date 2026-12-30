@@ -1,0 +1,38 @@
+{
+  "name": "2330 台積電 深色",
+  "dataColors": ["#70B0E0", "#FCB714", "#0EB194", "#F0805A", "#B79AE0", "#E8D5A8", "#5B9BD5", "#FF8FA3"],
+  "foreground": "#F2F2F2",
+  "foregroundNeutralSecondary": "#C8C8C8",
+  "foregroundNeutralTertiary": "#8A8A8A",
+  "foregroundNeutralSecondaryAlt": "#D6E4EF",
+  "foregroundNeutralSecondaryAlt2": "#D6E4EF",
+  "foregroundNeutralTertiaryAlt": "#A9BDCC",
+  "background": "#3A3A3A",
+  "backgroundLight": "#454545",
+  "backgroundNeutral": "#5A5A5A",
+  "tableAccent": "#70B0E0",
+  "good": "#0EB194",
+  "bad": "#F0805A",
+  "neutral": "#FCB714",
+  "textClasses": {
+    "label": {"fontFace": "Microsoft JhengHei UI", "fontSize": 9, "color": "#E0E0E0"},
+    "title": {"fontFace": "Microsoft JhengHei UI", "fontSize": 12, "color": "#FFFFFF"},
+    "callout": {"fontFace": "Microsoft JhengHei UI", "fontSize": 22, "color": "#FFFFFF"}
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "title": [{"fontColor": {"solid": {"color": "#FFFFFF"}}}],
+        "legend": [{"labelColor": {"solid": {"color": "#E0E0E0"}}}],
+        "categoryAxis": [{"labelColor": {"solid": {"color": "#D0D0D0"}}}],
+        "valueAxis": [{"labelColor": {"solid": {"color": "#D0D0D0"}}, "gridlineColor": {"solid": {"color": "#5A5A5A"}}}]
+      }
+    },
+    "slicer": {
+      "*": {
+        "items": [{"fontColor": {"solid": {"color": "#FFFFFF"}}, "background": {"solid": {"color": "#2D475B"}}}],
+        "header": [{"fontColor": {"solid": {"color": "#FFFFFF"}}, "background": {"solid": {"color": "#2D475B"}}}]
+      }
+    }
+  }
+}

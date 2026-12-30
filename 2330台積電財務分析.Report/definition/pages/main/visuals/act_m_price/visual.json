@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "act_m_price", "isHidden": true,
+  "position": {"x": 12, "y": 58, "z": 21885, "width": 166, "height": 26, "tabOrder": 20005},
+  "visual": {
+    "visualType": "actionButton",
+    "objects": {
+      "icon": [{"properties": {"show": {"expr": {"Literal": {"Value": "false"}}}}}, {"properties": {"shapeType": {"expr": {"Literal": {"Value": "'blank'"}}}}, "selector": {"id": "default"}}],
+      "outline": [{"properties": {"show": {"expr": {"Literal": {"Value": "false"}}}}}],
+      "fill": [{"properties": {"show": {"expr": {"Literal": {"Value": "true"}}}}}, {"properties": {"fillColor": {"solid": {"color": {"expr": {"Literal": {"Value": "'#70B0E0'"}}}}}, "transparency": {"expr": {"Literal": {"Value": "0D"}}}}, "selector": {"id": "default"}}],
+      "text": [{"properties": {"show": {"expr": {"Literal": {"Value": "true"}}}}}, {"properties": {"text": {"expr": {"Literal": {"Value": "'股價與評價'"}}}, "fontColor": {"solid": {"color": {"expr": {"Literal": {"Value": "'#1F1F1F'"}}}}}, "fontSize": {"expr": {"Literal": {"Value": "10D"}}}, "bold": {"expr": {"Literal": {"Value": "true"}}}, "horizontalAlignment": {"expr": {"Literal": {"Value": "'left'"}}}, "leftMargin": {"expr": {"Literal": {"Value": "10D"}}}}, "selector": {"id": "default"}}]
+    },
+    "visualContainerObjects": {"general": [{"properties": {"altText": {"expr": {"Literal": {"Value": "'目前檢視：股價與評價'"}}}}}]},
+    "drillFilterOtherVisuals": true
+  },
+  "howCreated": "InsertVisualButton"
+}

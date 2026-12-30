@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "nav_label_2",
+  "position": {"x": 12, "y": 86, "z": 21828, "width": 166, "height": 22, "tabOrder": 20006},
+  "visual": {
+    "visualType": "textbox",
+    "objects": {"general": [{"properties": {"paragraphs": [{"textRuns": [{"value": "季", "textStyle": {"color": "#D6E4EF", "fontWeight": "bold", "fontSize": "10pt"}}]}]}}]},
+    "visualContainerObjects": {"padding": [{"properties": {"left": {"expr": {"Literal": {"Value": "4D"}}}, "right": {"expr": {"Literal": {"Value": "0D"}}}, "top": {"expr": {"Literal": {"Value": "2D"}}}, "bottom": {"expr": {"Literal": {"Value": "0D"}}}}}]},
+    "drillFilterOtherVisuals": true
+  }
+}

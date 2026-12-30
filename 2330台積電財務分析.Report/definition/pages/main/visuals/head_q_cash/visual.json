@@ -1,0 +1,10 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "head_q_cash", "isHidden": true,
+  "position": {"x": 204, "y": 4, "z": 1000, "width": 1060, "height": 68, "tabOrder": 1000},
+  "visual": {
+    "visualType": "textbox",
+    "objects": {"general": [{"properties": {"paragraphs": [{"textRuns": [{"value": "2330 台積電｜季｜現金流量與經營效率", "textStyle": {"color": "#FFFFFF", "fontWeight": "bold", "fontSize": "16pt"}}]}, {"textRuns": [{"value": "每季公布 · 單季數字（由年初累計換算）· 單位：新台幣百萬元 · 資料來源：FinMind", "textStyle": {"color": "#C8C8C8", "fontSize": "10pt"}}]}]}}]},
+    "drillFilterOtherVisuals": true
+  }
+}

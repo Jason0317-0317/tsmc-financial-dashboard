@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "2330台積電財務分析"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d185e49a-cefe-4320-b568-5fe926f8370e"
+  }
+}

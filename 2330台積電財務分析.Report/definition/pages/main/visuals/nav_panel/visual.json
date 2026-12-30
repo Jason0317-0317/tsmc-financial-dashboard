@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "nav_panel",
+  "position": {"x": 4, "y": 4, "z": 1, "width": 182, "height": 712, "tabOrder": 1},
+  "visual": {
+    "visualType": "textbox",
+    "objects": {"general": [{"properties": {"paragraphs": [{"textRuns": [{"value": " ", "textStyle": {"color": "#FFFFFF", "fontSize": "8pt"}}]}]}}]},
+    "visualContainerObjects": {"background": [{"properties": {"show": {"expr": {"Literal": {"Value": "true"}}}, "color": {"solid": {"color": {"expr": {"Literal": {"Value": "'#385870'"}}}}}, "transparency": {"expr": {"Literal": {"Value": "0D"}}}}}], "border": [{"properties": {"show": {"expr": {"Literal": {"Value": "true"}}}, "color": {"solid": {"color": {"expr": {"Literal": {"Value": "'#5B7F9B'"}}}}}, "radius": {"expr": {"Literal": {"Value": "8D"}}}}}]},
+    "drillFilterOtherVisuals": true
+  }
+}

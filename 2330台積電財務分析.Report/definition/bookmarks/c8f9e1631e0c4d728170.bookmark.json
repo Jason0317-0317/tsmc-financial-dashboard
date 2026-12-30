@@ -1,0 +1,62 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.4.0/schema.json",
+  "displayName": "季｜資產負債表明細",
+  "name": "c8f9e1631e0c4d728170",
+  "options": {"applyOnlyToTargetVisuals": true, "targetVisualNames": ["act_m_revenue", "head_m_revenue", "p2_revenue_v05", "p2_revenue_v06", "p2_revenue_v08", "act_m_price", "head_m_price", "p6_valuation_v05", "p6_valuation_v06", "p6_valuation_v07", "p6_valuation_v08", "act_q_profit", "head_q_profit", "p3_profit_v05", "p3_profit_v06", "p3_profit_v07", "p3_profit_v08", "act_q_balance", "head_q_balance", "p4_balance_v05", "p4_balance_v06", "p4_balance_v07", "p4_balance_v08", "p4_balance_v09", "act_q_cash", "head_q_cash", "p5_cashflow_v05", "p5_cashflow_v06", "p5_cashflow_v07", "p5_cashflow_v08", "act_q_is", "head_q_is", "p7_is_v05", "act_q_bs", "head_q_bs", "p8_bs_v05", "act_q_cf", "head_q_cf", "p9_cf_v05", "act_y_all", "head_y_all", "y_revenue", "y_eps", "y_margin", "y_dividend", "y_payout"], "suppressData": true},
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "main",
+    "sections": {
+      "main": {
+        "visualContainers": {
+          "act_m_revenue": {"singleVisual": {"visualType": "actionButton", "objects": {}, "display": {"mode": "hidden"}}},
+          "head_m_revenue": {"singleVisual": {"visualType": "textbox", "objects": {}, "display": {"mode": "hidden"}}},
+          "p2_revenue_v05": {"singleVisual": {"visualType": "clusteredColumnChart", "objects": {}, "display": {"mode": "hidden"}}},
+          "p2_revenue_v06": {"singleVisual": {"visualType": "lineChart", "objects": {}, "display": {"mode": "hidden"}}},
+          "p2_revenue_v08": {"singleVisual": {"visualType": "tableEx", "objects": {}, "display": {"mode": "hidden"}}},
+          "act_m_price": {"singleVisual": {"visualType": "actionButton", "objects": {}, "display": {"mode": "hidden"}}},
+          "head_m_price": {"singleVisual": {"visualType": "textbox", "objects": {}, "display": {"mode": "hidden"}}},
+          "p6_valuation_v05": {"singleVisual": {"visualType": "lineChart", "objects": {}, "display": {"mode": "hidden"}}},
+          "p6_valuation_v06": {"singleVisual": {"visualType": "lineChart", "objects": {}, "display": {"mode": "hidden"}}},
+          "p6_valuation_v07": {"singleVisual": {"visualType": "lineChart", "objects": {}, "display": {"mode": "hidden"}}},
+          "p6_valuation_v08": {"singleVisual": {"visualType": "lineChart", "objects": {}, "display": {"mode": "hidden"}}},
+          "act_q_profit": {"singleVisual": {"visualType": "actionButton", "objects": {}, "display": {"mode": "hidden"}}},
+          "head_q_profit": {"singleVisual": {"visualType": "textbox", "objects": {}, "display": {"mode": "hidden"}}},
+          "p3_profit_v05": {"singleVisual": {"visualType": "clusteredColumnChart", "objects": {}, "display": {"mode": "hidden"}}},
+          "p3_profit_v06": {"singleVisual": {"visualType": "lineChart", "objects": {}, "display": {"mode": "hidden"}}},
+          "p3_profit_v07": {"singleVisual": {"visualType": "clusteredColumnChart", "objects": {}, "display": {"mode": "hidden"}}},
+          "p3_profit_v08": {"singleVisual": {"visualType": "lineChart", "objects": {}, "display": {"mode": "hidden"}}},
+          "act_q_balance": {"singleVisual": {"visualType": "actionButton", "objects": {}, "display": {"mode": "hidden"}}},
+          "head_q_balance": {"singleVisual": {"visualType": "textbox", "objects": {}, "display": {"mode": "hidden"}}},
+          "p4_balance_v05": {"singleVisual": {"visualType": "columnChart", "objects": {}, "display": {"mode": "hidden"}}},
+          "p4_balance_v06": {"singleVisual": {"visualType": "columnChart", "objects": {}, "display": {"mode": "hidden"}}},
+          "p4_balance_v07": {"singleVisual": {"visualType": "lineChart", "objects": {}, "display": {"mode": "hidden"}}},
+          "p4_balance_v08": {"singleVisual": {"visualType": "lineChart", "objects": {}, "display": {"mode": "hidden"}}},
+          "p4_balance_v09": {"singleVisual": {"visualType": "lineChart", "objects": {}, "display": {"mode": "hidden"}}},
+          "act_q_cash": {"singleVisual": {"visualType": "actionButton", "objects": {}, "display": {"mode": "hidden"}}},
+          "head_q_cash": {"singleVisual": {"visualType": "textbox", "objects": {}, "display": {"mode": "hidden"}}},
+          "p5_cashflow_v05": {"singleVisual": {"visualType": "clusteredColumnChart", "objects": {}, "display": {"mode": "hidden"}}},
+          "p5_cashflow_v06": {"singleVisual": {"visualType": "clusteredColumnChart", "objects": {}, "display": {"mode": "hidden"}}},
+          "p5_cashflow_v07": {"singleVisual": {"visualType": "clusteredColumnChart", "objects": {}, "display": {"mode": "hidden"}}},
+          "p5_cashflow_v08": {"singleVisual": {"visualType": "lineChart", "objects": {}, "display": {"mode": "hidden"}}},
+          "act_q_is": {"singleVisual": {"visualType": "actionButton", "objects": {}, "display": {"mode": "hidden"}}},
+          "head_q_is": {"singleVisual": {"visualType": "textbox", "objects": {}, "display": {"mode": "hidden"}}},
+          "p7_is_v05": {"singleVisual": {"visualType": "pivotTable", "objects": {}, "display": {"mode": "hidden"}}},
+          "act_q_bs": {"singleVisual": {"visualType": "actionButton", "objects": {}}},
+          "head_q_bs": {"singleVisual": {"visualType": "textbox", "objects": {}}},
+          "p8_bs_v05": {"singleVisual": {"visualType": "pivotTable", "objects": {}}},
+          "act_q_cf": {"singleVisual": {"visualType": "actionButton", "objects": {}, "display": {"mode": "hidden"}}},
+          "head_q_cf": {"singleVisual": {"visualType": "textbox", "objects": {}, "display": {"mode": "hidden"}}},
+          "p9_cf_v05": {"singleVisual": {"visualType": "pivotTable", "objects": {}, "display": {"mode": "hidden"}}},
+          "act_y_all": {"singleVisual": {"visualType": "actionButton", "objects": {}, "display": {"mode": "hidden"}}},
+          "head_y_all": {"singleVisual": {"visualType": "textbox", "objects": {}, "display": {"mode": "hidden"}}},
+          "y_revenue": {"singleVisual": {"visualType": "clusteredColumnChart", "objects": {}, "display": {"mode": "hidden"}}},
+          "y_eps": {"singleVisual": {"visualType": "clusteredColumnChart", "objects": {}, "display": {"mode": "hidden"}}},
+          "y_margin": {"singleVisual": {"visualType": "lineChart", "objects": {}, "display": {"mode": "hidden"}}},
+          "y_dividend": {"singleVisual": {"visualType": "clusteredColumnChart", "objects": {}, "display": {"mode": "hidden"}}},
+          "y_payout": {"singleVisual": {"visualType": "lineChart", "objects": {}, "display": {"mode": "hidden"}}}
+        }
+      }
+    }
+  }
+}
