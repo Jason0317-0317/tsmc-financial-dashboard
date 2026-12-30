@@ -95,4 +95,6 @@ FinMind 未註冊時每小時上限為 300 次請求，若載入失敗，請稍�
 
 資料來源：[FinMind](https://finmindtrade.com/)，原始資料來自臺灣證券交易所（TWSE）等公開資訊。
 
+開發過程使用 AI 輔助。
+
 本專案為非商業用途，僅供學習與作品展示，與台積電及 FinMind 無關，內容不構成投資建議。專案檔案不含資料，開啟後由使用者自行向 FinMind 取得，使用時請遵守其[授權說明](https://finmind.github.io/en/Disclaimer/)。

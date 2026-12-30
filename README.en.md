@@ -97,4 +97,6 @@ FinMind allows up to 300 requests an hour without registration. If loading fails
 
 Data source: [FinMind](https://finmindtrade.com/), based on public information from the Taiwan Stock Exchange (TWSE) and other sources.
 
+This project was developed with AI assistance.
+
 This is a non-commercial project for learning and portfolio purposes only. It is not affiliated with TSMC or FinMind, and nothing here is investment advice. The project files contain no data. Users retrieve the data from FinMind themselves after opening the report and should follow its [terms of use](https://finmind.github.io/en/Disclaimer/).
