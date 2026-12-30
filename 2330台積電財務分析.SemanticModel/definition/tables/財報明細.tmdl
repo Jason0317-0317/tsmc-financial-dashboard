@@ -1,0 +1,86 @@
+table 財報明細
+	lineageTag: 8e4c2fba-d838-4171-8a19-a620364b4e87
+
+	measure 金額(百萬元) = SUM('財報明細'[單季金額])
+		formatString: #,0.0
+		lineageTag: 0e920fee-5cdc-466b-bb61-a027b6ebac16
+
+	column 報表
+		dataType: string
+		lineageTag: 814c7ca0-6c6b-4271-8366-16e9029249f4
+		summarizeBy: none
+		sourceColumn: 報表
+
+	column 項目代碼
+		dataType: string
+		lineageTag: a9364d27-44d4-4939-879b-4d4aa896dc52
+		summarizeBy: none
+		sourceColumn: 項目代碼
+
+	column 項目
+		dataType: string
+		lineageTag: 04b0e1fc-f10d-483e-9d34-8cd2f6d56529
+		summarizeBy: none
+		sourceColumn: 項目
+		sortByColumn: 項目排序
+
+	column 項目排序
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7b643546-0da4-4680-bba6-eac7bec713d2
+		summarizeBy: none
+		sourceColumn: 項目排序
+
+	column 期間
+		dataType: string
+		lineageTag: 28afba24-21f3-4adb-9ae9-27098b4674b1
+		summarizeBy: none
+		sourceColumn: 期間
+
+	column 日期
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 4e29e87c-00c2-43c1-9e19-95318b71fe00
+		summarizeBy: none
+		sourceColumn: 日期
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 單季金額
+		dataType: double
+		formatString: #,0.0
+		lineageTag: e3752946-09a7-4ac1-a01b-333e0d58b233
+		summarizeBy: sum
+		sourceColumn: 單季金額
+
+	column 原始金額
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 7b46a25e-3b49-481c-b8e7-21eff5b56bc7
+		summarizeBy: sum
+		sourceColumn: 原始金額
+
+	partition 財報明細 = m
+		mode: import
+		source =
+				let
+				    Prep = (t as table, stmt as text, offset as number, valCol as text) as table =>
+				        let
+				            f = Table.SelectRows(t, each not Text.EndsWith([type], "_per") and [type] <> "EPS" and not Text.StartsWith([type], "NumberOfShares")),
+				            a = Table.AddColumn(f, "報表", each stmt, type text),
+				            b = Table.AddColumn(a, "ord", each [idx] + offset, Int64.Type),
+				            c = Table.AddColumn(b, "單季金額", (r) => let v = Record.Field(r, valCol) in if v = null then null else Number.Round(v / 1000000, 3), type number),
+				            d = Table.AddColumn(c, "原始金額", each if [value] = null then null else Number.Round([value] / 1000000, 3), type number)
+				        in
+				            Table.SelectColumns(d, {"報表", "type", "origin_name", "ord", "date", "單季金額", "原始金額"}),
+				    All = Table.Combine({Prep(FM_IS, "1 損益表", 0, "value"), Prep(FM_BS, "2 資產負債表", 1000000, "value"), Prep(FM_CF_Q, "3 現金流量表", 2000000, "qvalue")}),
+				    Ord0 = Table.Group(All, {"origin_name"}, {{"minOrd", each List.Min([ord]), type number}}),
+				    Ord1 = Table.AddIndexColumn(Table.Sort(Ord0, {{"minOrd", Order.Ascending}}), "項目排序", 1, 1, Int64.Type),
+				    J = Table.ExpandTableColumn(Table.NestedJoin(All, {"origin_name"}, Ord1, {"origin_name"}, "o", JoinKind.LeftOuter), "o", {"項目排序"}),
+				    P = Table.AddColumn(J, "期間", each Text.From(Date.Year([date])) & "Q" & Text.From(Date.QuarterOfYear([date])), type text),
+				    R = Table.RenameColumns(P, {{"type", "項目代碼"}, {"origin_name", "項目"}, {"date", "日期"}}),
+				    Out = Table.TransformColumnTypes(Table.SelectColumns(R, {"報表", "項目代碼", "項目", "項目排序", "期間", "日期", "單季金額", "原始金額"}), {{"項目排序", Int64.Type}})
+				in
+				    Out
+

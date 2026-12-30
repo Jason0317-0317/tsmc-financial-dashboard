@@ -1,0 +1,60 @@
+table 日曆
+	lineageTag: ecf668d4-d47e-43f2-91ab-e1deaee60a63
+
+	column 日期
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: dcd4f732-837c-4b99-bbfb-3da3dc363fcb
+		summarizeBy: none
+		sourceColumn: 日期
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 年度
+		dataType: int64
+		formatString: 0
+		lineageTag: 73034163-0d1d-4463-a86f-c555d6340edf
+		summarizeBy: none
+		sourceColumn: 年度
+
+	column 季
+		dataType: int64
+		formatString: 0
+		lineageTag: 7f1a94da-5ed4-4bb3-9c48-9d0551d9dc3e
+		summarizeBy: none
+		sourceColumn: 季
+
+	column 月
+		dataType: int64
+		formatString: 0
+		lineageTag: cd7ce619-c8e5-41f5-b69d-ddd6ce99d306
+		summarizeBy: none
+		sourceColumn: 月
+
+	column 季日期
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: e239aa94-e7c5-4153-85c2-11312820abad
+		summarizeBy: none
+		sourceColumn: 季日期
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition 日曆 = m
+		mode: import
+		source =
+				let
+				    StartDate = #date(2014, 1, 1),
+				    EndDate = Date.EndOfYear(Date.From(DateTime.LocalNow())),
+				    Dates = List.Generate(() => StartDate, each _ <= EndDate, each Date.AddMonths(_, 1)),
+				    T0 = Table.FromList(Dates, Splitter.SplitByNothing(), {"日期"}),
+				    T1 = Table.TransformColumnTypes(T0, {{"日期", type date}}),
+				    T2 = Table.AddColumn(T1, "年度", each Date.Year([日期]), Int64.Type),
+				    T3 = Table.AddColumn(T2, "季", each Date.QuarterOfYear([日期]), Int64.Type),
+				    T4 = Table.AddColumn(T3, "月", each Date.Month([日期]), Int64.Type),
+				    // 該月所屬季的代表日（季末月 1 日），讓勾選任一月份都能帶出該季財報
+				    T5 = Table.AddColumn(T4, "季日期", each #date([年度], [季] * 3, 1), type date)
+				in
+				    T5
+

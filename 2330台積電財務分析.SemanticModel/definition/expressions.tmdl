@@ -1,0 +1,71 @@
+/// 股票代號（改成其他代號即可分析別家公司）
+expression StockId = "2330" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 4dac2655-365f-4d1f-8570-0d1a44b829dd
+
+	annotation PBI_ResultType = Text
+
+/// 資料起始日 (yyyy-MM-dd)
+expression StartDate = "2014-01-01" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: b808fd10-9344-471a-901f-db7c8b87bdaf
+
+	annotation PBI_ResultType = Text
+
+/// 呼叫 FinMind 開放資料 API（公開資訊觀測站／證交所資料），每次重新整理即抓最新資料
+expression FinMind =
+		(dataset as text) as table =>
+		let
+		    Response = Json.Document(Web.Contents("https://api.finmindtrade.com/api/v4/data", [Query = [dataset = dataset, data_id = StockId, start_date = StartDate], Timeout = #duration(0, 0, 5, 0)])),
+		    Data = Response[data],
+		    Result = if List.IsEmpty(Data) then #table({}, {}) else Table.FromRecords(Data, null, MissingField.UseNull)
+		in
+		    Result
+	lineageTag: 7fb6983d-7de5-4ddb-a058-4836b16833e8
+
+	annotation PBI_ResultType = Function
+
+expression FM_Long =
+		(dataset as text) as table =>
+		let
+		    Src = FinMind(dataset),
+		    Sel = Table.SelectColumns(Src, {"date", "type", "value", "origin_name"}),
+		    Typed = Table.TransformColumnTypes(Sel, {{"date", type date}, {"type", type text}, {"value", type number}, {"origin_name", type text}}, "en-US"),
+		    Idx = Table.AddIndexColumn(Typed, "idx", 0, 1, Int64.Type)
+		in
+		    Idx
+	lineageTag: efd79dcf-15fd-4e69-b342-4e376cb50679
+
+	annotation PBI_ResultType = Function
+
+expression FM_IS = FM_Long("TaiwanStockFinancialStatements")
+	lineageTag: 9b53fd4a-83e5-4ec0-af5a-347942cff1e8
+
+	annotation PBI_ResultType = Table
+
+expression FM_BS = FM_Long("TaiwanStockBalanceSheet")
+	lineageTag: ce3da8a9-97e4-4022-bd28-36fdbdee2030
+
+	annotation PBI_ResultType = Table
+
+expression FM_CF_Q =
+		let
+		    Src = FM_Long("TaiwanStockCashFlowsStatement"),
+		    A = Table.AddColumn(Src, "Y", each Date.Year([date]), Int64.Type),
+		    B = Table.AddColumn(A, "Q", each Date.QuarterOfYear([date]), Int64.Type),
+		    C = Table.AddColumn(B, "PQ", each [Q] - 1, Int64.Type),
+		    Prev = Table.ExpandTableColumn(Table.NestedJoin(C, {"Y", "PQ", "type"}, Table.SelectColumns(B, {"Y", "Q", "type", "value"}), {"Y", "Q", "type"}, "p", JoinKind.LeftOuter), "p", {"value"}, {"prev"}),
+		    Ends = Table.SelectColumns(Table.SelectRows(B, each [type] = "CashBalancesEndOfPeriod"), {"Y", "Q", "value"}),
+		    PrevEnd = Table.ExpandTableColumn(Table.NestedJoin(Prev, {"Y", "PQ"}, Ends, {"Y", "Q"}, "e", JoinKind.LeftOuter), "e", {"value"}, {"prevEnd"}),
+		    // 現金流量表為年初累計：Q1 直接取值，其餘季 = 本季累計 - 上季累計；期初現金 = 上季期末現金
+		    QV = Table.AddColumn(PrevEnd, "qvalue", each
+		        if [type] = "CashBalancesEndOfPeriod" then [value]
+		        else if [type] = "CashBalancesBeginningOfPeriod" then (if [Q] = 1 then [value] else [prevEnd])
+		        else if [Q] = 1 then [value]
+		        else if [prev] = null or [value] = null then null
+		        else [value] - [prev], type number),
+		    Out = Table.Sort(Table.SelectColumns(QV, {"date", "type", "origin_name", "value", "qvalue", "idx"}), {{"idx", Order.Ascending}})
+		in
+		    Out
+	lineageTag: 2b404c5d-3b99-46cd-9b7a-8acc043826c2
+
+	annotation PBI_ResultType = Table
+

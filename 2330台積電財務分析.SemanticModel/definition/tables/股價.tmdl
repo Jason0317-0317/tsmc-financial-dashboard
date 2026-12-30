@@ -1,0 +1,182 @@
+table 股價
+	lineageTag: bc643aee-1c07-4476-9aa0-a0041ef7ae82
+
+	measure 收盤 = AVERAGE('股價'[收盤價])
+		formatString: 0.00
+		lineageTag: 0689575a-ebac-4d4e-a91d-89edadb2ad36
+
+	measure PER = AVERAGE('股價'[本益比])
+		formatString: 0.00
+		lineageTag: 32e2a0f7-da78-4d84-9223-eadbffc23b7a
+
+	measure PBR = AVERAGE('股價'[股價淨值比])
+		formatString: 0.00
+		lineageTag: f5ef42bf-c1e3-4220-8c36-7d886738d9c0
+
+	measure 現金殖利率 = AVERAGE('股價'[殖利率])
+		formatString: 0.00%
+		lineageTag: 37b1b7cd-ebeb-4c70-a1f4-7f396edbf44a
+
+	measure 成交張數 = SUM('股價'[成交量(張)])
+		formatString: #,0
+		lineageTag: 056c0f69-0eb8-4e21-9f9b-2636ef09599a
+
+	measure 最新收盤價 = VAR d = CALCULATE(MAX('股價'[日期]), NOT ISBLANK('股價'[收盤價])) RETURN CALCULATE(MAX('股價'[收盤價]), '股價'[日期] = d)
+		formatString: 0.00
+		displayFolder: KPI
+		lineageTag: f0bab4ac-b296-4fc8-9a35-f3c04f5feed9
+
+	measure 最新本益比 = VAR d = CALCULATE(MAX('股價'[日期]), NOT ISBLANK('股價'[本益比])) RETURN CALCULATE(MAX('股價'[本益比]), '股價'[日期] = d)
+		formatString: 0.00
+		displayFolder: KPI
+		lineageTag: 92b332e5-f3c8-4dee-ad3c-8ecb938bcd91
+
+	measure 最新股價淨值比 = VAR d = CALCULATE(MAX('股價'[日期]), NOT ISBLANK('股價'[股價淨值比])) RETURN CALCULATE(MAX('股價'[股價淨值比]), '股價'[日期] = d)
+		formatString: 0.00
+		displayFolder: KPI
+		lineageTag: 6aa94cac-8563-4cf0-9521-aba938e2b93a
+
+	measure 最新殖利率 = VAR d = CALCULATE(MAX('股價'[日期]), NOT ISBLANK('股價'[殖利率])) RETURN CALCULATE(MAX('股價'[殖利率]), '股價'[日期] = d)
+		formatString: 0.00%
+		displayFolder: KPI
+		lineageTag: 3b92e530-bd5f-43a4-814e-bbf7305bea17
+
+	measure 最新月份 = FORMAT(MAX('股價'[日期]), "yyyy/MM")
+		displayFolder: KPI
+		lineageTag: 95df5efa-0af8-4830-9b6f-8880eb9f9d4d
+
+	column 日期
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: dff30558-d0c0-419a-8599-d8ab7124a9c8
+		summarizeBy: none
+		sourceColumn: 日期
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 年度
+		dataType: int64
+		formatString: 0
+		lineageTag: 529c1113-fd96-4100-ad07-84ff5d1d26c3
+		summarizeBy: none
+		sourceColumn: 年度
+
+	column 月
+		dataType: int64
+		formatString: 0
+		lineageTag: d8bc9d22-4696-486c-a38a-d702957d98aa
+		summarizeBy: none
+		sourceColumn: 月
+
+	column 年月
+		dataType: string
+		lineageTag: c66d5056-78a5-41c4-81f3-767d08d9a139
+		summarizeBy: none
+		sourceColumn: 年月
+		sortByColumn: 日期
+
+	column 開盤價
+		dataType: double
+		formatString: 0.00
+		lineageTag: ab2493d8-9c8f-433d-9adf-f7b878ecf54f
+		summarizeBy: none
+		sourceColumn: 開盤價
+
+	column 最高價
+		dataType: double
+		formatString: 0.00
+		lineageTag: 43d313d6-7385-4fe6-abcc-7a0db8269cd8
+		summarizeBy: none
+		sourceColumn: 最高價
+
+	column 最低價
+		dataType: double
+		formatString: 0.00
+		lineageTag: 20dbbb15-f35e-4331-a167-ec660a9088e3
+		summarizeBy: none
+		sourceColumn: 最低價
+
+	column 收盤價
+		dataType: double
+		formatString: 0.00
+		lineageTag: e9d77d32-ae31-4f8f-9b93-054ce2a6196c
+		summarizeBy: none
+		sourceColumn: 收盤價
+
+	column 成交量(張)
+		dataType: int64
+		formatString: #,0
+		lineageTag: bfb9f371-ae92-4fb4-9f32-8922fc7032d4
+		summarizeBy: none
+		sourceColumn: 成交量(張)
+
+	column 成交金額(百萬)
+		dataType: double
+		formatString: #,0.0
+		lineageTag: bc80aa91-3c63-4f0b-894e-71a228f6ee40
+		summarizeBy: sum
+		sourceColumn: 成交金額(百萬)
+
+	column 本益比
+		dataType: double
+		formatString: 0.00
+		lineageTag: e79b8c83-098e-447c-8623-25cb866f037a
+		summarizeBy: none
+		sourceColumn: 本益比
+
+	column 股價淨值比
+		dataType: double
+		formatString: 0.00
+		lineageTag: 79307ada-0b9a-48d5-aa27-46a108ee1c96
+		summarizeBy: none
+		sourceColumn: 股價淨值比
+
+	column 殖利率
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 7b31f295-abe0-403d-b9b1-de8417f003ad
+		summarizeBy: none
+		sourceColumn: 殖利率
+
+	partition 股價 = m
+		mode: import
+		source =
+				let
+				    // 日資料彙總為月資料：開盤=月初第一筆、最高/最低=月內極值、收盤=月底最後一筆、成交量/金額=月合計
+				    // 本益比／股價淨值比／殖利率取當月最後一個有效值；本益比虧損或 >100 倍時留空
+				    Px = Table.TransformColumnTypes(Table.SelectColumns(FinMind("TaiwanStockPrice"), {"date", "open", "max", "min", "close", "Trading_Volume", "Trading_money"}),
+				        {{"date", type date}, {"open", type number}, {"max", type number}, {"min", type number}, {"close", type number}, {"Trading_Volume", type number}, {"Trading_money", type number}}, "en-US"),
+				    Pe = Table.TransformColumnTypes(Table.SelectColumns(FinMind("TaiwanStockPER"), {"date", "PER", "PBR", "dividend_yield"}),
+				        {{"date", type date}, {"PER", type number}, {"PBR", type number}, {"dividend_yield", type number}}, "en-US"),
+				    Valid = Table.SelectRows(Px, each [close] <> null and [close] > 0),
+				    J = Table.ExpandTableColumn(Table.NestedJoin(Valid, {"date"}, Pe, {"date"}, "pe", JoinKind.LeftOuter), "pe", {"PER", "PBR", "dividend_yield"}),
+				    WithMonth = Table.AddColumn(J, "日期", each Date.StartOfMonth([date]), type date),
+				    G = Table.Group(WithMonth, {"日期"}, {{"rows", each Table.Sort(_, {{"date", Order.Ascending}}), type table}}),
+				    Calc = Table.AddColumn(G, "r", (g) =>
+				        let
+				            t = g[rows],
+				            perRows = Table.SelectRows(t, each [PER] <> null),
+				            lastPer = if Table.IsEmpty(perRows) then null else Table.Last(perRows)[PER],
+				            pbrs = List.Select(t[PBR], each _ <> null and _ > 0),
+				            dys = List.Select(t[dividend_yield], each _ <> null and _ > 0)
+				        in
+				            [
+				                開盤價 = Table.First(t)[open],
+				                最高價 = List.Max(t[max]),
+				                最低價 = List.Min(t[min]),
+				                收盤價 = Table.Last(t)[close],
+				                #"成交量(張)" = Number.Round(List.Sum(t[Trading_Volume]) / 1000, 0),
+				                #"成交金額(百萬)" = Number.Round(List.Sum(t[Trading_money]) / 1000000, 1),
+				                本益比 = if lastPer <> null and lastPer > 0 and lastPer <= 100 then lastPer else null,
+				                股價淨值比 = List.Last(pbrs, null),
+				                殖利率 = if List.IsEmpty(dys) then null else Number.Round(List.Last(dys) / 100, 4)
+				            ]),
+				    E = Table.ExpandRecordColumn(Calc, "r", {"開盤價", "最高價", "最低價", "收盤價", "成交量(張)", "成交金額(百萬)", "本益比", "股價淨值比", "殖利率"}),
+				    Y = Table.AddColumn(E, "年度", each Date.Year([日期]), Int64.Type),
+				    Mo = Table.AddColumn(Y, "月", each Date.Month([日期]), Int64.Type),
+				    YM = Table.AddColumn(Mo, "年月", each Text.From([年度]) & "/" & Text.PadStart(Text.From([月]), 2, "0"), type text),
+				    Typed = Table.TransformColumnTypes(YM, {{"日期", type date}, {"開盤價", type number}, {"最高價", type number}, {"最低價", type number}, {"收盤價", type number}, {"成交量(張)", Int64.Type}, {"成交金額(百萬)", type number}, {"本益比", type number}, {"股價淨值比", type number}, {"殖利率", type number}}),
+				    Out = Table.Sort(Table.SelectColumns(Typed, {"日期", "年度", "月", "年月", "開盤價", "最高價", "最低價", "收盤價", "成交量(張)", "成交金額(百萬)", "本益比", "股價淨值比", "殖利率"}), {{"日期", Order.Ascending}})
+				in
+				    Out
+

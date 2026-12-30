@@ -1,0 +1,18 @@
+relationship rel1
+	crossFilteringBehavior: oneDirection
+	toCardinality: many
+	fromColumn: 季度財務.日期
+	toColumn: 日曆.季日期
+
+relationship rel2
+	fromColumn: 月營收.日期
+	toColumn: 日曆.日期
+
+relationship rel3
+	fromColumn: 股價.日期
+	toColumn: 日曆.日期
+
+relationship rel4
+	fromColumn: 財報明細.期間
+	toColumn: 季度財務.期間
+

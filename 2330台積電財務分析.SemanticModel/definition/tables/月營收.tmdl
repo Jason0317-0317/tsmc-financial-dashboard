@@ -1,0 +1,140 @@
+table 月營收
+	lineageTag: 9b61fa5c-1209-49a7-bdfd-9169dd1c4f6e
+
+	measure 月營收額 = SUM('月營收'[營收])
+		formatString: #,0.0
+		lineageTag: 749ef978-b673-4151-9018-23acd7ae4833
+
+	measure 去年同月 = SUM('月營收'[去年同月營收])
+		formatString: #,0.0
+		lineageTag: aa247bc0-0d48-4c2f-ac1d-ad2841c1a001
+
+	measure 月營收YoY = AVERAGE('月營收'[月營收年增率])
+		formatString: 0.0%
+		lineageTag: 5b7bbdc1-28ac-4ce8-845b-0b196c8a26e9
+
+	measure 月營收MoM = AVERAGE('月營收'[月營收月增率])
+		formatString: 0.0%
+		lineageTag: faf22ecf-4de1-4586-817e-3eee3507d519
+
+	measure 累計營收YoY = VAR d = MAX('月營收'[日期]) RETURN CALCULATE(MAX('月營收'[累計營收年增率]), '月營收'[日期] = d)
+		formatString: 0.0%
+		lineageTag: c020c6e0-ddc5-4f43-a121-bae9921f7223
+
+	measure 最新月營收 = VAR d = MAX('月營收'[日期]) RETURN CALCULATE(SUM('月營收'[營收]), '月營收'[日期] = d)
+		formatString: #,0.0
+		displayFolder: KPI
+		lineageTag: d4ea7d7a-64fc-4548-8f11-ac5707a74018
+
+	measure 最新月營收YoY = VAR d = MAX('月營收'[日期]) RETURN CALCULATE(MAX('月營收'[月營收年增率]), '月營收'[日期] = d)
+		formatString: 0.0%
+		displayFolder: KPI
+		lineageTag: 9c15deb2-a722-49e4-9dac-17b39c3aa26a
+
+	measure 最新營收月份 = FORMAT(MAX('月營收'[日期]), "yyyy/MM")
+		displayFolder: KPI
+		lineageTag: 3b043e77-21cd-4365-84f5-3d451db5c9ea
+
+	column 日期
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: e138647c-2f28-42d8-bb11-711c3aee2f2d
+		summarizeBy: none
+		sourceColumn: 日期
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 年度
+		dataType: int64
+		formatString: 0
+		lineageTag: 72bca021-9688-417a-abcc-7b221924d152
+		summarizeBy: none
+		sourceColumn: 年度
+
+	column 月
+		dataType: int64
+		formatString: 0
+		lineageTag: 1a2de896-d076-4a79-9e08-a684fc4c9be0
+		summarizeBy: none
+		sourceColumn: 月
+
+	column 年月
+		dataType: string
+		lineageTag: 653ea11e-f79a-49af-8981-f2c82e310798
+		summarizeBy: none
+		sourceColumn: 年月
+		sortByColumn: 日期
+
+	column 營收
+		dataType: double
+		formatString: #,0.0
+		lineageTag: cd506033-7f8d-4dad-b340-9c77f53f4831
+		summarizeBy: sum
+		sourceColumn: 營收
+
+	column 去年同月營收
+		dataType: double
+		formatString: #,0.0
+		lineageTag: a157c9a4-cf6a-461e-8f21-aa88598b0283
+		summarizeBy: sum
+		sourceColumn: 去年同月營收
+
+	column 月營收年增率
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 9eae8496-265b-422a-ac25-16a93dc42c18
+		summarizeBy: none
+		sourceColumn: 月營收年增率
+
+	column 月營收月增率
+		dataType: double
+		formatString: 0.0%
+		lineageTag: b2b81873-c8fa-4175-a763-d1e597a8e7af
+		summarizeBy: none
+		sourceColumn: 月營收月增率
+
+	column 累計營收
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 08342dfa-e8ed-46c1-bf28-eae0f85a18cc
+		summarizeBy: sum
+		sourceColumn: 累計營收
+
+	column 累計營收年增率
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 5c27bd33-53d7-4292-b6c1-bbebaec4253b
+		summarizeBy: none
+		sourceColumn: 累計營收年增率
+
+	partition 月營收 = m
+		mode: import
+		source =
+				let
+				    Src = FinMind("TaiwanStockMonthRevenue"),
+				    T = Table.TransformColumnTypes(Table.SelectColumns(Src, {"revenue_year", "revenue_month", "revenue"}), {{"revenue_year", Int64.Type}, {"revenue_month", Int64.Type}, {"revenue", type number}}),
+				    K = Table.AddColumn(T, "YM", each [revenue_year] * 12 + [revenue_month] - 1, Int64.Type),
+				    Buf = List.Buffer(Table.ToRecords(K)),
+				    Rev = (ym as number) => let x = List.First(List.Select(Buf, (r) => r[YM] = ym), null) in if x = null then null else x[revenue],
+				    M6 = (v) => if v = null then null else Number.Round(v / 1000000, 3),
+				    Pct = (a, b) => if a = null or b = null or b = 0 then null else Number.Round(a / b - 1, 4),
+				    F = Table.SelectRows(K, each [revenue_year] >= Number.From(Text.Start(StartDate, 4))),
+				    A1 = Table.AddColumn(F, "日期", each #date([revenue_year], [revenue_month], 1), type date),
+				    A2 = Table.AddColumn(A1, "年月", each Text.From([revenue_year]) & "/" & Text.PadStart(Text.From([revenue_month]), 2, "0"), type text),
+				    A3 = Table.AddColumn(A2, "LY", each Rev([YM] - 12), type number),
+				    A4 = Table.AddColumn(A3, "PM", each Rev([YM] - 1), type number),
+				    A5 = Table.AddColumn(A4, "Cum", (r) => List.Sum(List.Transform(List.Select(Buf, (x) => x[revenue_year] = r[revenue_year] and x[revenue_month] <= r[revenue_month]), (x) => x[revenue])), type number),
+				    A6 = Table.AddColumn(A5, "LCumRows", (r) => List.Select(Buf, (x) => x[revenue_year] = r[revenue_year] - 1 and x[revenue_month] <= r[revenue_month])),
+				    A7 = Table.AddColumn(A6, "LCum", (r) => if List.Count(r[LCumRows]) = r[revenue_month] then List.Sum(List.Transform(r[LCumRows], (x) => x[revenue])) else null, type number),
+				    O1 = Table.AddColumn(A7, "年度", each [revenue_year], Int64.Type),
+				    O2 = Table.AddColumn(O1, "月", each [revenue_month], Int64.Type),
+				    O3 = Table.AddColumn(O2, "營收", each M6([revenue]), type number),
+				    O4 = Table.AddColumn(O3, "去年同月營收", each M6([LY]), type number),
+				    O5 = Table.AddColumn(O4, "月營收年增率", each Pct([revenue], [LY]), type number),
+				    O6 = Table.AddColumn(O5, "月營收月增率", each Pct([revenue], [PM]), type number),
+				    O7 = Table.AddColumn(O6, "累計營收", each M6([Cum]), type number),
+				    O8 = Table.AddColumn(O7, "累計營收年增率", each Pct([Cum], [LCum]), type number),
+				    Out = Table.Sort(Table.SelectColumns(O8, {"日期", "年度", "月", "年月", "營收", "去年同月營收", "月營收年增率", "月營收月增率", "累計營收", "累計營收年增率"}), {{"日期", Order.Ascending}})
+				in
+				    Out
+

@@ -1,0 +1,105 @@
+table 股利
+	lineageTag: 31475728-b69c-4100-9e7b-230e0195ce39
+
+	measure 現金股利額 = SUM('股利'[現金股利])
+		formatString: 0.00
+		lineageTag: c499ee90-4fc3-4908-8ec4-c00ebd921d4f
+
+	measure 股票股利額 = SUM('股利'[股票股利])
+		formatString: 0.00
+		lineageTag: fa78fd8c-afd9-48f9-b200-a9db0880a8f3
+
+	measure 盈餘配發率 = VAR y = SELECTEDVALUE('股利'[股利所屬年度]) VAR qs = VALUES('股利'[所屬季]) VAR isAnnual = ISBLANK(MAX('股利'[所屬季])) RETURN DIVIDE(SUM('股利'[合計股利]), CALCULATE(SUM('季度財務'[EPS]), REMOVEFILTERS('日曆'), '季度財務'[年度] = y, FILTER(ALL('季度財務'[季]), isAnnual || '季度財務'[季] IN qs)))
+		formatString: 0.0%
+		lineageTag: bad3f93a-50da-40a8-a931-1c7948b7d9a9
+
+	column 股利所屬年度
+		dataType: int64
+		formatString: 0
+		lineageTag: 30801310-fc58-4790-ad29-e8e885dd1ad2
+		summarizeBy: none
+		sourceColumn: 股利所屬年度
+
+	column 民國年度
+		dataType: string
+		lineageTag: d7296074-0252-4fff-a4dc-6301a6eb0448
+		summarizeBy: none
+		sourceColumn: 民國年度
+		sortByColumn: 股利所屬年度
+
+	column 所屬季
+		dataType: int64
+		formatString: 0
+		lineageTag: b169f57f-fcb9-4728-862d-d4d230046dfd
+		summarizeBy: none
+		sourceColumn: 所屬季
+
+	column 現金股利
+		dataType: double
+		formatString: 0.00
+		lineageTag: 0646e2e0-ca22-4a26-b56b-eb8399cd4f5c
+		summarizeBy: sum
+		sourceColumn: 現金股利
+
+	column 股票股利
+		dataType: double
+		formatString: 0.00
+		lineageTag: 9ea999d0-9735-43c9-9d59-bcd356199850
+		summarizeBy: sum
+		sourceColumn: 股票股利
+
+	column 合計股利
+		dataType: double
+		formatString: 0.00
+		lineageTag: 9ebd18e8-bfe1-4ee8-a37e-15dbbe078dd9
+		summarizeBy: sum
+		sourceColumn: 合計股利
+
+	column 除息日
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 72e67216-3654-48e6-ab99-dc39b74483aa
+		summarizeBy: none
+		sourceColumn: 除息日
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 現金發放日
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 2abe9b0a-752b-483f-89ef-c5a579e24f4c
+		summarizeBy: none
+		sourceColumn: 現金發放日
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 公告日
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 5524db75-9035-4126-ae58-8c484a2eacf2
+		summarizeBy: none
+		sourceColumn: 公告日
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition 股利 = m
+		mode: import
+		source =
+				let
+				    Src = FinMind("TaiwanStockDividend"),
+				    N = (v) => if v = null or v = "" then 0 else Number.From(v),
+				    D = (v) => if v = null or v = "" then null else try Date.FromText(v, [Format = "yyyy-MM-dd"]) otherwise null,
+				    A = Table.AddColumn(Src, "股利所屬年度", each Number.From(Text.BeforeDelimiter([year], "年")) + 1911, Int64.Type),
+				    // 季配息的 year 為「108年第1季」：年度取「年」之前，季別另存；全年配息的所屬季為 null
+				    B0 = Table.AddColumn(A, "民國年度", each Text.BeforeDelimiter([year], "年") & "年", type text),
+				    B = Table.AddColumn(B0, "所屬季", each let q = Text.Select(Text.AfterDelimiter([year], "年"), {"0".."9"}) in if q = "" then null else Number.From(q), Int64.Type),
+				    C = Table.AddColumn(B, "現金股利", each Number.Round(N([CashEarningsDistribution]) + N([CashStatutorySurplus]), 4), type number),
+				    E = Table.AddColumn(C, "股票股利", each Number.Round(N([StockEarningsDistribution]) + N([StockStatutorySurplus]), 4), type number),
+				    F = Table.AddColumn(E, "合計股利", each [現金股利] + [股票股利], type number),
+				    G = Table.AddColumn(F, "除息日", each D([CashExDividendTradingDate]), type date),
+				    H = Table.AddColumn(G, "現金發放日", each D([CashDividendPaymentDate]), type date),
+				    I = Table.AddColumn(H, "公告日", each D([AnnouncementDate]), type date),
+				    Out = Table.SelectColumns(I, {"股利所屬年度", "民國年度", "所屬季", "現金股利", "股票股利", "合計股利", "除息日", "現金發放日", "公告日"})
+				in
+				    Out
+

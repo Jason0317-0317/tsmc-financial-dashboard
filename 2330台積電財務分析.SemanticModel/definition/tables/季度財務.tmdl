@@ -1,0 +1,581 @@
+table 季度財務
+	lineageTag: a7450c7f-af55-4ada-ac9d-756b3c8d8457
+
+	measure 季營收 = SUM('季度財務'[營業收入])
+		formatString: #,0.0
+		displayFolder: 損益(百萬元)
+		lineageTag: ee8cc371-70e3-44ca-90b0-2cd53d370695
+
+	measure 毛利 = SUM('季度財務'[營業毛利])
+		formatString: #,0.0
+		displayFolder: 損益(百萬元)
+		lineageTag: bdb6d0c7-2d0c-486a-8964-4b4acc9a2043
+
+	measure 營業費用額 = SUM('季度財務'[營業費用])
+		formatString: #,0.0
+		displayFolder: 損益(百萬元)
+		lineageTag: 16fa43d2-e155-4623-9848-5baee8a28b2c
+
+	measure 營益 = SUM('季度財務'[營業利益])
+		formatString: #,0.0
+		displayFolder: 損益(百萬元)
+		lineageTag: d7c4b60d-3393-4e15-a436-f3db60c3ac3a
+
+	measure 業外收支 = SUM('季度財務'[營業外收支])
+		formatString: #,0.0
+		displayFolder: 損益(百萬元)
+		lineageTag: e45a699c-7776-489f-8e2e-4a7eeed302a0
+
+	measure 稅前利益 = SUM('季度財務'[稅前淨利])
+		formatString: #,0.0
+		displayFolder: 損益(百萬元)
+		lineageTag: 79e01417-2e24-4779-9a95-f133a3092fd2
+
+	measure 稅後淨利 = SUM('季度財務'[母公司淨利])
+		formatString: #,0.0
+		displayFolder: 損益(百萬元)
+		lineageTag: 80a38454-099a-4717-bb46-dab5672bf608
+
+	measure 每股盈餘 = SUM('季度財務'[EPS])
+		formatString: 0.00
+		displayFolder: 損益(百萬元)
+		lineageTag: df5989c1-9b19-4cf9-8f66-271389c139a6
+
+	measure 近4季EPS = VAR p = CALCULATE(MAX('季度財務'[期間排序]), NOT ISBLANK('季度財務'[近四季EPS])) RETURN CALCULATE(MAX('季度財務'[近四季EPS]), '季度財務'[期間排序] = p)
+		formatString: 0.00
+		displayFolder: KPI
+		lineageTag: 516345b7-3e3b-48db-8e8d-63174069c41d
+
+	measure 季營收年增率 = AVERAGE('季度財務'[營收年增率])
+		formatString: 0.0%
+		displayFolder: 獲利能力
+		lineageTag: 182b4af7-14c5-49f7-8086-cb4a22f59b2c
+
+	measure 毛利率 = DIVIDE([毛利], [季營收])
+		formatString: 0.0%
+		displayFolder: 獲利能力
+		lineageTag: 5936d6f4-e584-4c99-a1a7-2c2660a89027
+
+	measure 營業利益率 = DIVIDE([營益], [季營收])
+		formatString: 0.0%
+		displayFolder: 獲利能力
+		lineageTag: 55f038b6-966c-4606-86e3-2ab16dd6d36d
+
+	measure 稅後淨利率 = DIVIDE([稅後淨利], [季營收])
+		formatString: 0.0%
+		displayFolder: 獲利能力
+		lineageTag: 385ccd4e-f21e-4db1-90ce-301472c25b8f
+
+	measure 營業費用率 = DIVIDE([營業費用額], [季營收])
+		formatString: 0.0%
+		displayFolder: 獲利能力
+		lineageTag: 1ef8137f-43c1-4213-b24e-d8d6f5c51b54
+
+	measure ROE(年化) = DIVIDE([稅後淨利], AVERAGE('季度財務'[母公司權益])) * DIVIDE(4, DISTINCTCOUNT('季度財務'[期間]))
+		formatString: 0.0%
+		displayFolder: 獲利能力
+		lineageTag: 1fc9255f-5ccb-487d-b9e8-f0c860e6a8c0
+
+	measure ROA(年化) = DIVIDE(SUM('季度財務'[本期淨利]), AVERAGE('季度財務'[資產總額])) * DIVIDE(4, DISTINCTCOUNT('季度財務'[期間]))
+		formatString: 0.0%
+		displayFolder: 獲利能力
+		lineageTag: e0c43d33-0875-49c0-995e-c59f9278c729
+
+	measure 總資產 = VAR p = MAX('季度財務'[期間排序]) RETURN CALCULATE(SUM('季度財務'[資產總額]), '季度財務'[期間排序] = p)
+		formatString: #,0.0
+		displayFolder: 資產負債(期末)
+		lineageTag: 6e4cdc37-40bb-4879-86ea-797f136f3094
+
+	measure 流動資產額 = VAR p = MAX('季度財務'[期間排序]) RETURN CALCULATE(SUM('季度財務'[流動資產]), '季度財務'[期間排序] = p)
+		formatString: #,0.0
+		displayFolder: 資產負債(期末)
+		lineageTag: 40048bfe-ddc2-48fa-90a6-46bdd06f058e
+
+	measure 非流動資產額 = VAR p = MAX('季度財務'[期間排序]) RETURN CALCULATE(SUM('季度財務'[非流動資產]), '季度財務'[期間排序] = p)
+		formatString: #,0.0
+		displayFolder: 資產負債(期末)
+		lineageTag: 4f18d95a-399a-42e0-bd00-2f7b2eaf0aee
+
+	measure 總負債 = VAR p = MAX('季度財務'[期間排序]) RETURN CALCULATE(SUM('季度財務'[負債總額]), '季度財務'[期間排序] = p)
+		formatString: #,0.0
+		displayFolder: 資產負債(期末)
+		lineageTag: 98b4f44a-d6d1-4064-8102-b20bc0efaa97
+
+	measure 流動負債額 = VAR p = MAX('季度財務'[期間排序]) RETURN CALCULATE(SUM('季度財務'[流動負債]), '季度財務'[期間排序] = p)
+		formatString: #,0.0
+		displayFolder: 資產負債(期末)
+		lineageTag: 623baee6-4c51-4db0-aaaf-4c0fca4806cb
+
+	measure 非流動負債額 = VAR p = MAX('季度財務'[期間排序]) RETURN CALCULATE(SUM('季度財務'[非流動負債]), '季度財務'[期間排序] = p)
+		formatString: #,0.0
+		displayFolder: 資產負債(期末)
+		lineageTag: 6f4f0fe8-151f-46be-b136-258d87209573
+
+	measure 股東權益 = VAR p = MAX('季度財務'[期間排序]) RETURN CALCULATE(SUM('季度財務'[權益總額]), '季度財務'[期間排序] = p)
+		formatString: #,0.0
+		displayFolder: 資產負債(期末)
+		lineageTag: 7db5181a-ef3f-4c9e-b4c0-f7856033389a
+
+	measure 現金部位 = VAR p = MAX('季度財務'[期間排序]) RETURN CALCULATE(SUM('季度財務'[現金及約當現金]), '季度財務'[期間排序] = p)
+		formatString: #,0.0
+		displayFolder: 資產負債(期末)
+		lineageTag: 1017a2e3-41de-492d-9f68-774aaf7dedb8
+
+	measure 應收款項 = VAR p = MAX('季度財務'[期間排序]) RETURN CALCULATE(SUM('季度財務'[應收帳款]), '季度財務'[期間排序] = p)
+		formatString: #,0.0
+		displayFolder: 資產負債(期末)
+		lineageTag: 92554749-99f1-45e4-b9e0-2c4d8f481351
+
+	measure 存貨水位 = VAR p = MAX('季度財務'[期間排序]) RETURN CALCULATE(SUM('季度財務'[存貨]), '季度財務'[期間排序] = p)
+		formatString: #,0.0
+		displayFolder: 資產負債(期末)
+		lineageTag: 8de4ec5b-7e27-4710-8a87-45e4065bec31
+
+	measure 應付款項 = VAR p = MAX('季度財務'[期間排序]) RETURN CALCULATE(SUM('季度財務'[應付帳款]), '季度財務'[期間排序] = p)
+		formatString: #,0.0
+		displayFolder: 資產負債(期末)
+		lineageTag: 0e4fcad6-c3e9-46c1-8501-c16a70883478
+
+	measure 短期借款額 = VAR p = MAX('季度財務'[期間排序]) RETURN CALCULATE(SUM('季度財務'[短期借款]), '季度財務'[期間排序] = p)
+		formatString: #,0.0
+		displayFolder: 資產負債(期末)
+		lineageTag: e027d349-6b81-4cfc-8eb3-16f5e9ad5a51
+
+	measure 長期借款額 = VAR p = MAX('季度財務'[期間排序]) RETURN CALCULATE(SUM('季度財務'[長期借款]), '季度財務'[期間排序] = p)
+		formatString: #,0.0
+		displayFolder: 資產負債(期末)
+		lineageTag: 058f84b4-9142-441b-a6fc-dea90d127d59
+
+	measure 負債比率 = DIVIDE([總負債], [總資產])
+		formatString: 0.0%
+		displayFolder: 財務結構
+		lineageTag: 6341e490-5f45-4cf1-80a3-f7267b2faa88
+
+	measure 流動比率 = DIVIDE([流動資產額], [流動負債額])
+		formatString: 0.0%
+		displayFolder: 財務結構
+		lineageTag: 6b7299c7-1007-437d-a77c-6a771b51776c
+
+	measure 速動比率 = DIVIDE([流動資產額] - [存貨水位], [流動負債額])
+		formatString: 0.0%
+		displayFolder: 財務結構
+		lineageTag: f8314ee6-bedb-4d4a-a7eb-3cc6a8395625
+
+	measure 每股淨值 = VAR p = MAX('季度財務'[期間排序]) RETURN DIVIDE(CALCULATE(SUM('季度財務'[母公司權益]), '季度財務'[期間排序] = p), CALCULATE(SUM('季度財務'[股本]), '季度財務'[期間排序] = p)) * 10
+		formatString: 0.00
+		displayFolder: 財務結構
+		lineageTag: 619a968e-c2c2-42c6-ad16-28648dc2976e
+
+	measure 存貨週轉天數 = DIVIDE([存貨水位], SUM('季度財務'[營業成本]) / DISTINCTCOUNT('季度財務'[期間])) * 91
+		formatString: #,0
+		displayFolder: 經營效率
+		lineageTag: 91479879-b111-4849-8f20-7d69c14c16fb
+
+	measure 應收帳款週轉天數 = DIVIDE([應收款項], [季營收] / DISTINCTCOUNT('季度財務'[期間])) * 91
+		formatString: #,0
+		displayFolder: 經營效率
+		lineageTag: 59f96c1d-a4dc-4ff2-a6b7-c2c6858fcbe7
+
+	measure 營業現金流量 = SUM('季度財務'[營業現金流])
+		formatString: #,0.0
+		displayFolder: 現金流量
+		lineageTag: a75e6d5a-aea2-4dd1-b662-4662c3c8df60
+
+	measure 投資現金流量 = SUM('季度財務'[投資現金流])
+		formatString: #,0.0
+		displayFolder: 現金流量
+		lineageTag: f8ffd20b-bd45-4bbc-91ce-9a3d227abe41
+
+	measure 籌資現金流量 = SUM('季度財務'[籌資現金流])
+		formatString: #,0.0
+		displayFolder: 現金流量
+		lineageTag: c7b39e59-6330-4f64-b5d8-58495f5a69b4
+
+	measure 資本支出額 = SUM('季度財務'[資本支出])
+		formatString: #,0.0
+		displayFolder: 現金流量
+		lineageTag: db411bf6-45dc-41ae-9449-9c3bd6b0ab1e
+
+	measure 折舊攤銷額 = SUM('季度財務'[折舊攤銷])
+		formatString: #,0.0
+		displayFolder: 現金流量
+		lineageTag: 3bcc4dbd-1980-424f-9c4a-68476dc871b1
+
+	measure 自由現金流量 = [營業現金流量] + [投資現金流量]
+		formatString: #,0.0
+		displayFolder: 現金流量
+		lineageTag: 76849960-62d5-4507-a03e-cce677c9aa30
+
+	measure 年營收 = CALCULATE([月營收額], ALL('日曆'), VALUES('日曆'[年度]))
+		formatString: #,0
+		displayFolder: 年度
+		lineageTag: 78d4a78c-0650-46b8-9cb6-2ffc67088de9
+
+	measure 年EPS = CALCULATE([每股盈餘], ALL('日曆'), VALUES('日曆'[年度]))
+		formatString: 0.00
+		displayFolder: 年度
+		lineageTag: 0084ad0b-9d7c-41fa-a25b-3fa4b1e813a9
+
+	measure 年毛利率 = CALCULATE([毛利率], ALL('日曆'), VALUES('日曆'[年度]))
+		formatString: 0.0%
+		displayFolder: 年度
+		lineageTag: c8922684-19f7-46b3-a2f0-5d48892d66ab
+
+	measure 年營業利益率 = CALCULATE([營業利益率], ALL('日曆'), VALUES('日曆'[年度]))
+		formatString: 0.0%
+		displayFolder: 年度
+		lineageTag: 69508563-8e21-4215-9ca9-713d752d376c
+
+	measure 年稅後淨利率 = CALCULATE([稅後淨利率], ALL('日曆'), VALUES('日曆'[年度]))
+		formatString: 0.0%
+		displayFolder: 年度
+		lineageTag: 93d33897-1502-4c8d-8e76-04a5b3468605
+
+	measure 年現金股利 = CALCULATE([現金股利額], TREATAS(VALUES('日曆'[年度]), '股利'[股利所屬年度]))
+		formatString: 0.00
+		displayFolder: 年度
+		lineageTag: 98f5c123-9c57-493d-ad76-31397dac57c9
+
+	measure 年盈餘配發率 = CALCULATE([盈餘配發率], TREATAS(VALUES('日曆'[年度]), '股利'[股利所屬年度]))
+		formatString: 0.0%
+		displayFolder: 年度
+		lineageTag: cab7cd45-9d6b-4b25-8b11-8428e23eafcc
+
+	column 期間
+		dataType: string
+		lineageTag: bdc9e41f-93a3-454d-b54c-cf99a24f91b6
+		summarizeBy: none
+		sourceColumn: 期間
+		sortByColumn: 期間排序
+
+	column 日期
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: d59e69e0-fdcb-4005-a5d4-148936563c23
+		summarizeBy: none
+		sourceColumn: 日期
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 年度
+		dataType: int64
+		formatString: 0
+		lineageTag: 1959d11b-adf3-48d2-b757-7f0a0b2ca227
+		summarizeBy: none
+		sourceColumn: 年度
+
+	column 季
+		dataType: int64
+		formatString: 0
+		lineageTag: 12edd882-f9c7-4ec7-9812-5b14acc2f75a
+		summarizeBy: none
+		sourceColumn: 季
+
+	column 期間排序
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9ac4da6e-e21f-4684-a555-ca3426266824
+		summarizeBy: none
+		sourceColumn: 期間排序
+
+	column 營業收入
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 0b7e81fe-7448-4f60-8b30-e8541f33ea1a
+		summarizeBy: sum
+		sourceColumn: 營業收入
+
+	column 營業成本
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 6c467a8a-550e-4c5c-889e-748c05cb0f42
+		summarizeBy: sum
+		sourceColumn: 營業成本
+
+	column 營業毛利
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 2f6fcd7c-de47-4905-b4f2-4ed63e68017a
+		summarizeBy: sum
+		sourceColumn: 營業毛利
+
+	column 營業費用
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 7825e11b-21c4-48f1-8cdc-29e19d772d92
+		summarizeBy: sum
+		sourceColumn: 營業費用
+
+	column 營業利益
+		dataType: double
+		formatString: #,0.0
+		lineageTag: c5c34cee-49e2-4116-87e3-058fd1d3572f
+		summarizeBy: sum
+		sourceColumn: 營業利益
+
+	column 營業外收支
+		dataType: double
+		formatString: #,0.0
+		lineageTag: efe9c95b-507a-4fff-8251-077cd5b46323
+		summarizeBy: sum
+		sourceColumn: 營業外收支
+
+	column 稅前淨利
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 4d9aa0d6-151e-4bc0-b383-5f28608b287b
+		summarizeBy: sum
+		sourceColumn: 稅前淨利
+
+	column 所得稅
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 920296a5-bdb9-4f12-ab65-7d35c4f36ba0
+		summarizeBy: sum
+		sourceColumn: 所得稅
+
+	column 本期淨利
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 40efae9d-df4f-4eb7-b135-310d43e1f0fb
+		summarizeBy: sum
+		sourceColumn: 本期淨利
+
+	column 母公司淨利
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 4f465fc6-3a76-4b2b-b88d-2c3885410cfb
+		summarizeBy: sum
+		sourceColumn: 母公司淨利
+
+	column 資產總額
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 0c7197af-2b61-475d-9c3e-743aa42117bc
+		summarizeBy: sum
+		sourceColumn: 資產總額
+
+	column 流動資產
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 6937b14f-0aee-4a46-8594-8237c49c86e5
+		summarizeBy: sum
+		sourceColumn: 流動資產
+
+	column 非流動資產
+		dataType: double
+		formatString: #,0.0
+		lineageTag: b206fbb0-cc8d-472a-b509-6ccbe61863a9
+		summarizeBy: sum
+		sourceColumn: 非流動資產
+
+	column 現金及約當現金
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 3a89489e-b3a3-4028-9d9b-6d6a8626bef8
+		summarizeBy: sum
+		sourceColumn: 現金及約當現金
+
+	column 應收帳款
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 2dc03fb6-c951-47eb-b0e6-e111d3e531f9
+		summarizeBy: sum
+		sourceColumn: 應收帳款
+
+	column 存貨
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 642f8084-e087-4411-85b9-1a40ce57ed9b
+		summarizeBy: sum
+		sourceColumn: 存貨
+
+	column 不動產廠房設備
+		dataType: double
+		formatString: #,0.0
+		lineageTag: d0e3d6ff-16c6-41d2-a720-ea7c6a006a46
+		summarizeBy: sum
+		sourceColumn: 不動產廠房設備
+
+	column 負債總額
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 33ad56d0-8c08-4fa2-97de-57e7310c27d4
+		summarizeBy: sum
+		sourceColumn: 負債總額
+
+	column 流動負債
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 5e322210-7f48-4fbe-9ab7-f8ac14011f5d
+		summarizeBy: sum
+		sourceColumn: 流動負債
+
+	column 非流動負債
+		dataType: double
+		formatString: #,0.0
+		lineageTag: b7cd8228-dbef-43cc-bc89-682c83a36c55
+		summarizeBy: sum
+		sourceColumn: 非流動負債
+
+	column 短期借款
+		dataType: double
+		formatString: #,0.0
+		lineageTag: e8b6c26e-1e37-460b-82d4-afb84b63963b
+		summarizeBy: sum
+		sourceColumn: 短期借款
+
+	column 長期借款
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 8ff42ec8-3188-428b-93d5-51ba6bb676c0
+		summarizeBy: sum
+		sourceColumn: 長期借款
+
+	column 應付帳款
+		dataType: double
+		formatString: #,0.0
+		lineageTag: b51e87f0-7e46-4f7f-b2f6-4618bd18034b
+		summarizeBy: sum
+		sourceColumn: 應付帳款
+
+	column 權益總額
+		dataType: double
+		formatString: #,0.0
+		lineageTag: ab954ccf-32ca-4e01-a8a0-c0cd7e2aa980
+		summarizeBy: sum
+		sourceColumn: 權益總額
+
+	column 母公司權益
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 6e05ff66-4335-482f-afe1-abedf6ececbf
+		summarizeBy: sum
+		sourceColumn: 母公司權益
+
+	column 股本
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 5dafdff8-047f-4721-ad67-c32acac06541
+		summarizeBy: sum
+		sourceColumn: 股本
+
+	column 營業現金流
+		dataType: double
+		formatString: #,0.0
+		lineageTag: ac08f781-a0c6-4654-a956-f13fde593c93
+		summarizeBy: sum
+		sourceColumn: 營業現金流
+
+	column 投資現金流
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 1a914801-ae16-4e6e-bd4e-822b33bc382b
+		summarizeBy: sum
+		sourceColumn: 投資現金流
+
+	column 籌資現金流
+		dataType: double
+		formatString: #,0.0
+		lineageTag: a9bdaa38-c69f-40fe-a0d7-270b45648b89
+		summarizeBy: sum
+		sourceColumn: 籌資現金流
+
+	column 資本支出
+		dataType: double
+		formatString: #,0.0
+		lineageTag: b20eda50-697f-44ed-9893-081029ae212d
+		summarizeBy: sum
+		sourceColumn: 資本支出
+
+	column 折舊攤銷
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 79c5fdd1-614d-4b29-a7b8-ff7297f0d39d
+		summarizeBy: sum
+		sourceColumn: 折舊攤銷
+
+	column EPS
+		dataType: double
+		formatString: 0.00
+		lineageTag: ddf208e7-c92b-430e-9297-a44dd37f29c6
+		summarizeBy: none
+		sourceColumn: EPS
+
+	column 近四季EPS
+		dataType: double
+		formatString: 0.00
+		lineageTag: 62e43553-a42a-4c9e-bd0c-ce98e925a75b
+		summarizeBy: none
+		sourceColumn: 近四季EPS
+
+	column 營收年增率
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 8036778b-fbc9-495d-826c-073a4b89b514
+		summarizeBy: none
+		sourceColumn: 營收年增率
+
+	partition 季度財務 = m
+		mode: import
+		source =
+				let
+				    IS = FM_IS,
+				    BS = FM_BS,
+				    CF = FM_CF_Q,
+				    Pv = (t as table, col as text) as table =>
+				        let
+				            s = Table.RenameColumns(Table.SelectColumns(t, {"date", "type", col}), {{col, "v"}})
+				        in
+				            Table.Pivot(s, List.Distinct(s[type]), "type", "v", List.Sum),
+				    Dates = Table.FromList(List.Sort(List.Distinct(IS[date] & BS[date])), Splitter.SplitByNothing(), {"date"}),
+				    J1 = Table.Join(Dates, "date", Table.PrefixColumns(Pv(IS, "value"), "IS"), "IS.date", JoinKind.LeftOuter),
+				    J2 = Table.Join(J1, "date", Table.PrefixColumns(Pv(BS, "value"), "BS"), "BS.date", JoinKind.LeftOuter),
+				    J3 = Table.Join(J2, "date", Table.PrefixColumns(Pv(CF, "qvalue"), "CF"), "CF.date", JoinKind.LeftOuter),
+				    B1 = Table.AddColumn(J3, "年度", each Date.Year([date]), Int64.Type),
+				    B2 = Table.AddColumn(B1, "季", each Date.QuarterOfYear([date]), Int64.Type),
+				    B3 = Table.AddColumn(B2, "期間", each Text.From([年度]) & "Q" & Text.From([季]), type text),
+				    B4 = Table.AddColumn(B3, "期間排序", each [年度] * 10 + [季], Int64.Type),
+				    B5 = Table.AddColumn(B4, "日期", each #date([年度], [季] * 3, 1), type date),
+				    B6 = Table.AddColumn(B5, "QN", each [年度] * 4 + [季], Int64.Type),
+				    SumM = (r as record, keys as list) =>
+				        let
+				            vs = List.RemoveNulls(List.Transform(keys, (k) => Record.FieldOrDefault(r, k, null)))
+				        in
+				            if List.IsEmpty(vs) then null else Number.Round(List.Sum(vs) / 1000000, 3),
+				    Spec = {
+				        {"營業收入", {"IS.Revenue"}}, {"營業成本", {"IS.CostOfGoodsSold"}}, {"營業毛利", {"IS.GrossProfit"}},
+				        {"營業費用", {"IS.OperatingExpenses"}}, {"營業利益", {"IS.OperatingIncome"}}, {"營業外收支", {"IS.TotalNonoperatingIncomeAndExpense"}},
+				        {"稅前淨利", {"IS.PreTaxIncome"}}, {"所得稅", {"IS.TAX"}}, {"本期淨利", {"IS.IncomeAfterTaxes"}},
+				        {"母公司淨利", {"IS.EquityAttributableToOwnersOfParent"}},
+				        {"資產總額", {"BS.TotalAssets"}}, {"流動資產", {"BS.CurrentAssets"}}, {"非流動資產", {"BS.NoncurrentAssets"}},
+				        {"現金及約當現金", {"BS.CashAndCashEquivalents"}}, {"應收帳款", {"BS.AccountsReceivableNet", "BS.BillsReceivableNet"}},
+				        {"存貨", {"BS.Inventories"}}, {"不動產廠房設備", {"BS.PropertyPlantAndEquipment"}},
+				        {"負債總額", {"BS.Liabilities"}}, {"流動負債", {"BS.CurrentLiabilities"}}, {"非流動負債", {"BS.NoncurrentLiabilities"}},
+				        {"短期借款", {"BS.ShorttermBorrowings"}}, {"長期借款", {"BS.LongtermBorrowings"}}, {"應付帳款", {"BS.AccountsPayable"}},
+				        {"權益總額", {"BS.Equity"}}, {"母公司權益", {"BS.EquityAttributableToOwnersOfParent"}}, {"股本", {"BS.CapitalStock"}},
+				        {"營業現金流", {"CF.CashFlowsFromOperatingActivities"}}, {"投資現金流", {"CF.CashProvidedByInvestingActivities"}},
+				        {"籌資現金流", {"CF.CashFlowsProvidedFromFinancingActivities"}}, {"資本支出", {"CF.PropertyAndPlantAndEquipment"}},
+				        {"折舊攤銷", {"CF.Depreciation", "CF.AmortizationExpense"}}
+				    },
+				    Wide = List.Accumulate(Spec, B6, (t, s) => Table.AddColumn(t, s{0}, (r) => SumM(r, s{1}), type number)),
+				    WithEPS = Table.AddColumn(Wide, "EPS", each Record.FieldOrDefault(_, "IS.EPS", null), type number),
+				    Buf = List.Buffer(Table.ToRecords(Table.SelectColumns(WithEPS, {"QN", "EPS", "營業收入"}))),
+				    TTM = Table.AddColumn(WithEPS, "近四季EPS", (r) =>
+				        let
+				            xs = List.Select(Buf, (x) => x[QN] <= r[QN] and x[QN] > r[QN] - 4 and x[EPS] <> null)
+				        in
+				            if List.Count(xs) = 4 then Number.Round(List.Sum(List.Transform(xs, (x) => x[EPS])), 2) else null, type number),
+				    YoY = Table.AddColumn(TTM, "營收年增率", (r) =>
+				        let
+				            p = List.First(List.Select(Buf, (x) => x[QN] = r[QN] - 4), null)
+				        in
+				            if p = null or p[營業收入] = null or p[營業收入] = 0 or r[營業收入] = null then null
+				            else Number.Round(r[營業收入] / p[營業收入] - 1, 4), type number),
+				    Out = Table.SelectColumns(YoY, {"期間", "日期", "年度", "季", "期間排序"} & List.Transform(Spec, each _{0}) & {"EPS", "近四季EPS", "營收年增率"})
+				in
+				    Out
+
+	annotation PBI_ResultType = Table
+
